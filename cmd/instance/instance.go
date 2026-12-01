@@ -323,7 +323,7 @@ func NewCmdInstance(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 			o.CreateReq = &govultr.InstanceCreateReq{
 				Plan:            plan,
 				Region:          region,
-				OsID:            osID,
+				OSID:            osID,
 				ISOID:           iso,
 				SnapshotID:      snapshot,
 				AppID:           app,
@@ -333,7 +333,7 @@ func NewCmdInstance(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 				Label:           label,
 				SSHKeys:         ssh,
 				UserData:        userData,
-				ReservedIPv4:    ipv4,
+				ReservedIPV4:    ipv4,
 				Hostname:        host,
 				Tags:            tags,
 				FirewallGroupID: fwg,
@@ -1029,7 +1029,7 @@ func NewCmdInstance(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 			}
 
 			o.UpdateReq = &govultr.InstanceUpdateReq{
-				OsID: osID,
+				OSID: osID,
 			}
 
 			_, err := o.update()
