@@ -40,6 +40,7 @@ Available Commands:
   user               Commands to manage users
   version            Display the vultr-cli version
   vpc                Commands to manage VPCs
+  vpn                Commands to manage VPNs
 
 Flags:
       --config string   path to config file
