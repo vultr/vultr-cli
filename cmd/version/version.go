@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	Version string = "v3.11.0"
+	Version string = "v3.12.0"
 )
 
 var (

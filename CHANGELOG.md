@@ -1,4 +1,37 @@
 # Change Log
+## [3.12.0](https://github.com/vultr/vultr-cli/compare/v3.11.0...v3.12.0) (2026-12-01)
+### Enhancements
+* Bare Metal: Add PXE flags and relevant set command [PR 612](https://github.com/vultr/vultr-cli/pull/612)
+* Bare Metal: Add power status field to CLI display [PR 613](https://github.com/vultr/vultr-cli/pull/613)
+* Bare Metal: Add VPC commands [PR 621](https://github.com/vultr/vultr-cli/pull/621)
+* Container Registry: Add pagination flags to repository list [PR 619](https://github.com/vultr/vultr-cli/pull/619)
+* Database: Add the database services command [PR 611](https://github.com/vultr/vultr-cli/pull/611)
+* Instance: Add VPC commands [PR 621](https://github.com/vultr/vultr-cli/pull/621)
+* Kubernetes: Add nodes private IP to node pool CLI displays [PR 614](https://github.com/vultr/vultr-cli/pull/614)
+* Kubernetes: Add apps commands [PR 616](https://github.com/vultr/vultr-cli/pull/616)
+* Kubernetes: Add node pool taints commands [PR 617](https://github.com/vultr/vultr-cli/pull/617)
+* Kubernetes: Add node pool labels commands [PR 617](https://github.com/vultr/vultr-cli/pull/617)
+* Kubernetes: Add VPC-only node pool create option [PR 607](https://github.com/vultr/vultr-cli/pull/607)
+* VPC: Add list-attachments command [PR 602](https://github.com/vultr/vultr-cli/pull/602)
+* VPN: Add VPN commands [PR 623](https://github.com/vultr/vultr-cli/pull/623)
+
+### Bug Fixes
+* Reserved IP: Make delete command actually delete instead of detach [PR 603](https://github.com/vultr/vultr-cli/pull/603)
+
+### Dependencies
+* Bump golang.org/x/oauth2 from 0.36.0 to 0.37.0 [PR 605](https://github.com/vultr/vultr-cli/pull/605)
+* Bump golang.org/x/oauth2 from 0.37.0 to 0.38.0 [PR 609](https://github.com/vultr/vultr-cli/pull/609)
+* Update govultr from v3.32.0 to v3.33.2 [PR 606](https://github.com/vultr/vultr-cli/pull/606)
+* Update govultr from v3.33.2 to v3.34.0 [PR 608](https://github.com/vultr/vultr-cli/pull/608)
+* Update govultr from v3.34.0 to v3.35.0 [PR 622](https://github.com/vultr/vultr-cli/pull/622)
+
+### Documentation
+* Instance: Correct VPC attach/detach help text [PR 618](https://github.com/vultr/vultr-cli/pull/618)
+* VPN: Add command example to README [PR 624](https://github.com/vultr/vultr-cli/pull/624)
+
+### New Contributors
+* @biao29 made their first contribution in [PR 603](https://github.com/vultr/vultr-cli/pull/603)
+
 ## [3.11.0](https://github.com/vultr/vultr-cli/compare/v3.10.0...v3.11.0) (2026-08-07)
 ### Enhancements
 * Inference: Redesign usage printer to show chat usage by model [PR 594](https://github.com/vultr/vultr-cli/pull/594)
