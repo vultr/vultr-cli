@@ -611,7 +611,7 @@ Possible values: 'raid1', 'jbod', 'none''. Defaults to 'none'.`,
 			}
 
 			o.UpdateReq = &govultr.BareMetalUpdate{
-				OsID: operatingSystemID,
+				OSID: operatingSystemID,
 			}
 
 			bm, err := o.update()
@@ -915,7 +915,7 @@ Possible values: 'raid1', 'jbod', 'none''. Defaults to 'none'.`,
 
 			o.UpdateReq = &govultr.BareMetalUpdate{
 				IPXEChainURL: url,
-				OsID:         159,
+				OSID:         159,
 			}
 
 			if _, err := o.update(); err != nil {
@@ -1228,21 +1228,21 @@ func parseCreateFlags(cmd *cobra.Command) (*govultr.BareMetalCreate, error) { //
 	}
 
 	options := &govultr.BareMetalCreate{
-		StartupScriptID: script,
-		Plan:            plan,
-		SnapshotID:      snapshot,
-		AppID:           app,
-		OsID:            osID,
-		ImageID:         image,
-		Label:           label,
-		SSHKeyIDs:       sshKeys,
-		Hostname:        hostname,
-		Tags:            tags,
-		ReservedIPv4:    ripv4,
-		Region:          region,
-		PersistentPxe:   govultr.BoolToBoolPtr(pxe),
-		IPXEChainURL:    ipxeChainURL,
-		MdiskMode:       mdiskMode,
+		ScriptID:      script,
+		Plan:          plan,
+		SnapshotID:    snapshot,
+		AppID:         app,
+		OSID:          osID,
+		ImageID:       image,
+		Label:         label,
+		SSHKeyIDs:     sshKeys,
+		Hostname:      hostname,
+		Tags:          tags,
+		ReservedIPv4:  ripv4,
+		Region:        region,
+		PersistentPXE: govultr.BoolToBoolPtr(pxe),
+		IPXEChainURL:  ipxeChainURL,
+		MDiskMode:     mdiskMode,
 	}
 
 	if userData != "" {
@@ -1312,11 +1312,11 @@ func parseUpdateFlags(cmd *cobra.Command) (*govultr.BareMetalUpdate, error) { //
 
 	options := &govultr.BareMetalUpdate{
 		AppID:     app,
-		OsID:      osID,
+		OSID:      osID,
 		ImageID:   image,
 		Label:     label,
 		Tags:      tags,
-		MdiskMode: mdiskMode,
+		MDiskMode: mdiskMode,
 	}
 
 	if userData != "" {
