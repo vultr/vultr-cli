@@ -52,13 +52,13 @@ func (i *InstancesPrinter) Data() [][]string {
 			i.Instances[j].ID,
 			i.Instances[j].MainIP,
 			i.Instances[j].Label,
-			i.Instances[j].Os,
+			i.Instances[j].OS,
 			i.Instances[j].Status,
 			i.Instances[j].Region,
-			strconv.Itoa(i.Instances[j].VCPUCount),
+			strconv.Itoa(int(i.Instances[j].VCPUCount)),
 			strconv.Itoa(i.Instances[j].RAM),
 			strconv.Itoa(i.Instances[j].Disk),
-			strconv.Itoa(i.Instances[j].AllowedBandwidth),
+			strconv.Itoa(int(i.Instances[j].AllowedBandwidth)),
 			printer.ArrayOfStringsToString(i.Instances[j].Tags),
 		})
 	}
@@ -97,8 +97,8 @@ func (i *InstancePrinter) Data() [][]string {
 	var data [][]string
 	data = append(data,
 		[]string{"ID", i.Instance.ID},
-		[]string{"OS", i.Instance.Os},
-		[]string{"OS ID", strconv.Itoa(i.Instance.OsID)},
+		[]string{"OS", i.Instance.OS},
+		[]string{"OS ID", strconv.Itoa(i.Instance.OSID)},
 		[]string{"APP ID", strconv.Itoa(i.Instance.AppID)},
 		[]string{"SNAPSHOT ID", i.Instance.SnapshotID},
 		[]string{"RAM", strconv.Itoa(i.Instance.RAM)},
@@ -114,11 +114,11 @@ func (i *InstancePrinter) Data() [][]string {
 	}
 
 	data = append(data,
-		[]string{"VCPU COUNT", strconv.Itoa(i.Instance.VCPUCount)},
+		[]string{"VCPU COUNT", strconv.Itoa(int(i.Instance.VCPUCount))},
 		[]string{"REGION", i.Instance.Region},
 		[]string{"DATE CREATED", i.Instance.DateCreated},
 		[]string{"STATUS", i.Instance.Status},
-		[]string{"ALLOWED BANDWIDTH", strconv.Itoa(i.Instance.AllowedBandwidth)},
+		[]string{"ALLOWED BANDWIDTH", strconv.Itoa(int(i.Instance.AllowedBandwidth))},
 		[]string{"NETMASK V4", i.Instance.NetmaskV4},
 		[]string{"GATEWAY V4", i.Instance.GatewayV4},
 		[]string{"POWER STATUS", i.Instance.PowerStatus},
