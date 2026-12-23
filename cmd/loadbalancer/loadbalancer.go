@@ -54,6 +54,10 @@ var (
 	vultr-cli load-balancer create --region="lax"  --label="Example Load Balancer with VPC" \
 		--vpc="e951822b-10b2-4c5e-b333-bf38033e7175" --balancing-algorithm="leastconn"
 
+	#Full example with a reserved IPv4
+	vultr-cli load-balancer create --region="lax"  --label="Example Load Balancer with Reserved IP" \
+		--reserved-ipv4="b5e4a6d6-6c4a-4f3e-9a8a-1d2c3b4a5f6e"
+
 	#Full example with global regions 
 	vultr-cli load-balancer create --region="ams"  --label="Example Global Load Balancer" \
 		--global-region="ewr,e951822b-10b2-4c5e-b333-bf38033e7175" \
@@ -235,6 +239,11 @@ func NewCmdLoadBalancer(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 				return fmt.Errorf("error parsing flag 'vpc' for load balancer create : %v", errVp)
 			}
 
+			reservedIPV4, errRi := cmd.Flags().GetString("reserved-ipv4")
+			if errRi != nil {
+				return fmt.Errorf("error parsing flag 'reserved-ipv4' for load balancer create : %v", errRi)
+			}
+
 			rulesInForward, errFw := cmd.Flags().GetStringArray("forwarding-rules")
 			if errFw != nil {
 				return fmt.Errorf("error parsing flag 'forwarding-rules' for load balancer create : %v", errFw)
@@ -372,6 +381,7 @@ func NewCmdLoadBalancer(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 				Region:             region,
 				Label:              label,
 				VPC:                &vpc,
+				ReservedIPV4:       reservedIPV4,
 				ProxyProtocol:      &proxyProtocol,
 				Timeout:            timeout,
 				SSLRedirect:        &sslRedirect,
@@ -499,6 +509,12 @@ func NewCmdLoadBalancer(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 		"",
 		`(optional) the VPC ID to attach to your load balancer. 
 When not provided, load balancer defaults to public network.`,
+	)
+	create.Flags().String(
+		"reserved-ipv4",
+		"",
+		`(optional) the ID of a reserved IPv4 to use for your load balancer.
+Can only be set on create. The reserved IP is kept when the load balancer is deleted.`,
 	)
 
 	create.Flags().StringArrayP(
