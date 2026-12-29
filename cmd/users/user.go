@@ -29,7 +29,7 @@ var (
 			-p="Password123" --api-enabled="true" --acl="manage_users,billing"
 	`
 
-	getLong    = `Get a sub user from your Vultr account based on it's ID.`
+	getLong    = `Get a sub user from your Vultr account based on its ID.`
 	getExample = `
 		# Full example
 		vultr-cli users get 821fae4d-2a0f-4b0e-8ffd-2fe59d67d4b2
@@ -42,7 +42,7 @@ var (
 		
 	`
 
-	updateLong    = `Update a sub user from your Vultr account based on it's ID.`
+	updateLong    = `Update a sub user from your Vultr account based on its ID.`
 	updateExample = `
 		# Full Example
 		vultr-cli users update --email="vultrcli@vultr.com" --name="Vultr-cli" --password="Password123" \
@@ -53,7 +53,7 @@ var (
 			--api-enabled="false" --acl="manage_users,billing"
 	`
 
-	deleteLong    = `Delete a sub user from your vultr account based on it's ID.'`
+	deleteLong    = `Delete a sub user from your vultr account based on its ID.`
 	deleteExample = `
 		# Full example
 		vultr-cli users delete 821fae4d-2a0f-4b0e-8ffd-2fe59d67d4b2

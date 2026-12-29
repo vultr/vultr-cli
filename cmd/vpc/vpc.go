@@ -58,7 +58,7 @@ var (
 	# Full example
 	vultr-cli vpc update fe8cfe1d-b25c-4c3c-8dfe-e5784bade8d9 --description="Example Updated VPC"
 
-	# Shortned example with aliases
+	# Shortened example with aliases
 	vultr-cli vpc u fe8cfe1d-b25c-4c3c-8dfe-e5784bade8d9 -d="Example Updated VPC"
 	`
 	deleteLong    = `Delete an existing VPC`
@@ -110,7 +110,7 @@ var (
 	vultr-cli vpc nat-gateway update e3512e83-64e9-4d3e-a401-9b86f2e09b1d efc811e7-d07d-45b1-b50e-19a0c2936ce0 \
 		--tag="example updated tag"
 
-	# Shortned example with aliases
+	# Shortened example with aliases
 	vultr-cli vpc ng u e3512e83-64e9-4d3e-a401-9b86f2e09b1d efc811e7-d07d-45b1-b50e-19a0c2936ce0 \
 		-t="example updated tag"
 	`
@@ -169,7 +169,7 @@ var (
 	vultr-cli vpc nat-gateway port-forwarding-rule update e3512e83-64e9-4d3e-a401-9b86f2e09b1d \
 		efc811e7-d07d-45b1-b50e-19a0c2936ce0 bf66d7cf-7587-4acd-a053-a2ea34e33f1d --name="example-rule-updated"
 
-	# Shortned example with aliases
+	# Shortened example with aliases
 	vultr-cli vpc ng pfr u e3512e83-64e9-4d3e-a401-9b86f2e09b1d efc811e7-d07d-45b1-b50e-19a0c2936ce0 \
 		bf66d7cf-7587-4acd-a053-a2ea34e33f1d -n="example-rule-updated"
 	`
@@ -230,7 +230,7 @@ var (
 	vultr-cli vpc nat-gateway firewall-rule update e3512e83-64e9-4d3e-a401-9b86f2e09b1d \
 		efc811e7-d07d-45b1-b50e-19a0c2936ce0 74fb2217-de13-4ca2-8065-0c16281a7849 --name="example-rule-updated"
 
-	# Shortned example with aliases
+	# Shortened example with aliases
 	vultr-cli vpc ng fr u e3512e83-64e9-4d3e-a401-9b86f2e09b1d efc811e7-d07d-45b1-b50e-19a0c2936ce0 \
 		74fb2217-de13-4ca2-8065-0c16281a7849 -n="example-rule-updated"
 	`
@@ -427,7 +427,7 @@ func NewCmdVPC(base *cli.Base) *cobra.Command { //nolint:gocyclo,funlen
 		Example: updateExample,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) < 1 {
-				return errors.New("please provid a VPC ID")
+				return errors.New("please provide a VPC ID")
 			}
 			return nil
 		},
@@ -630,8 +630,8 @@ func NewCmdVPC(base *cli.Base) *cobra.Command { //nolint:gocyclo,funlen
 		},
 	}
 
-	natGatewayUpdate.Flags().StringP("label", "l", "", "label for the NAT Gateway subnscription")
-	natGatewayUpdate.Flags().StringP("tag", "t", "", "tag for the NAT Gateway subnscription")
+	natGatewayUpdate.Flags().StringP("label", "l", "", "label for the NAT Gateway subscription")
+	natGatewayUpdate.Flags().StringP("tag", "t", "", "tag for the NAT Gateway subscription")
 
 	// NAT Gateway Delete
 	natGatewayDelete := &cobra.Command{

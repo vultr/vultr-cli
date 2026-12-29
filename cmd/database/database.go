@@ -2151,7 +2151,7 @@ func NewCmdDatabase(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 	// Backup Get
 	backupGet := &cobra.Command{
 		Use:   "get <Database ID>",
-		Short: "Get get latest and oldest database backup",
+		Short: "Get latest and oldest database backup",
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return errors.New("please provide a database ID")
@@ -2473,7 +2473,7 @@ func NewCmdDatabase(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 		Short: "Update a database connection pool",
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) != 2 {
-				return errors.New("please provide a database ID pool name")
+				return errors.New("please provide a database ID and a pool name")
 			}
 			return nil
 		},
@@ -4684,19 +4684,19 @@ func NewCmdDatabase(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 	advancedOptionSchemaRegistryUpdate.Flags().Bool(
 		"leader-eligibility",
 		true,
-		"set the managed database Kafka REST configuration value for leader_eligibility",
+		"set the managed database Schema Registry configuration value for leader_eligibility",
 	)
 
 	advancedOptionSchemaRegistryUpdate.Flags().Bool(
 		"schema-reader-strict-mode",
 		false,
-		"set the managed database Kafka REST configuration value for schema_reader_strict_mode",
+		"set the managed database Schema Registry configuration value for schema_reader_strict_mode",
 	)
 
 	advancedOptionSchemaRegistryUpdate.Flags().Bool(
 		"retriable-errors-silenced",
 		true,
-		"set the managed database Kafka REST configuration value for retriable_errors_silenced",
+		"set the managed database Schema Registry configuration value for retriable_errors_silenced",
 	)
 
 	advancedOptionSchemaRegistry.AddCommand(

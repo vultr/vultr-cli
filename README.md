@@ -26,7 +26,7 @@ Available Commands:
   instance           Commands to interact with instances
   iso                Commands to manage ISOs
   kubernetes         Commands to manage kubernetes clusters
-  load-balancer      Commands to managed load balancers
+  load-balancer      Commands to manage load balancers
   logs               Commands to view logs
   marketplace        Display marketplace information
   object-storage     Commands to manage object storage
@@ -64,7 +64,7 @@ These are the options available to install `vultr-cli`:
 4. Docker
 
 ### GitHub Release
-If you are to visit the `vultr-cli` [releases](https://github.com/vultr/vultr-cli/releases) page. You can download a compiled version of `vultr-cli` for you Linux/MacOS/Windows in 64bit.
+If you are to visit the `vultr-cli` [releases](https://github.com/vultr/vultr-cli/releases) page. You can download a compiled version of `vultr-cli` for your Linux/MacOS/Windows in 64bit.
 
 ### Building from source
 

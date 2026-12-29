@@ -120,7 +120,7 @@ func NewCmdRegion(base *cli.Base) *cobra.Command {
 		"t",
 		"",
 		`type of plans for which to include availability. Possible values: 
-'vc2', 'vdc, 'vhf', 'vbm'. Defaults to all Instances plans.`,
+'vc2', 'vdc', 'vhf', 'vbm'. Defaults to all Instances plans.`,
 	)
 
 	cmd.AddCommand(

@@ -20,7 +20,7 @@ var (
 	vultr-cli ssh-keys
 	`
 
-	createLong    = `Create a SSH key on your Vultr account`
+	createLong    = `Create an SSH key on your Vultr account`
 	createExample = `
 	# Full Example
 	vultr-cli ssh create --name="ssh key name" --key="ssh-rsa AAAAB3NzaC1yc...."

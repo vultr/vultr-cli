@@ -22,7 +22,7 @@ var (
 	# Full example
 	vultr-cli account info
 	`
-	accountBandwidthLong    = `Retrieve information about accout bandwidth`
+	accountBandwidthLong    = `Retrieve information about account bandwidth`
 	accountBandwidthExample = `
 	# Full example
 	vultr-cli account bandwidth

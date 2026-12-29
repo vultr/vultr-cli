@@ -252,21 +252,21 @@ applications. Further information may be retrieved with the 'details' command.`
 	vultr-cli kubernetes apps deployments get 8cf93f5f-875e-4aea-8a84-ec2dd592b5ae 4130764b-5276-4552-546f-32513239732b
 `
 
-	appsDeploymentCreateLong    = `Intiate the deployment of the app onto the kubernetes cluster.`
+	appsDeploymentCreateLong    = `Initiate the deployment of the app onto the kubernetes cluster.`
 	appsDeploymentCreateExample = `
 	#Full example
 	vultr-cli kubernetes apps deployments create 8cf93f5f-875e-4aea-8a84-ec2dd592b5ae \
 		--app-id 4130764b-5276-4552-546f-32513239732b
 `
 
-	appsDeploymentUpgradeLong = `Intiate the upgrade process for an app deployment on the kubernetes cluster. 
+	appsDeploymentUpgradeLong = `Initiate the upgrade process for an app deployment on the kubernetes cluster. 
 This will automatically select the latest version of the app for the upgrade.`
 	appsDeploymentUpgradeExample = `
 	#Full example
 	vultr-cli kubernetes apps deployments upgrade 8cf93f5f-875e-4aea-8a84-ec2dd592b5ae 4130764b-5276-4552-546f-32513239732b
 `
 
-	appsDeploymentDeleteLong    = `Intiate the delete process for an app deployment.`
+	appsDeploymentDeleteLong    = `Initiate the delete process for an app deployment.`
 	appsDeploymentDeleteExample = `
 	#Full example
 	vultr-cli kubernetes apps deployments delete 8cf93f5f-875e-4aea-8a84-ec2dd592b5ae 4130764b-5276-4552-546f-32513239732b
@@ -458,7 +458,7 @@ func NewCmdKubernetes(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 
 			nps, errFm := formatNodePools(nodepools)
 			if errFm != nil {
-				return fmt.Errorf("error in node pool formating : %v", errFm)
+				return fmt.Errorf("error in node pool formatting : %v", errFm)
 			}
 
 			o.CreateReq = &govultr.ClusterReq{
@@ -745,7 +745,7 @@ E.g: 'plan:vhf-8c-32gb,label:mynodepool,tag:my-tag,quantity:3/plan:vhf-8c-32gb,l
 				return fmt.Errorf("error starting the kubernetes upgrade : %v", err)
 			}
 
-			o.Base.Printer.Display(printer.Info("Kubernetes upgrade has been intiated"), nil)
+			o.Base.Printer.Display(printer.Info("Kubernetes upgrade has been initiated"), nil)
 
 			return nil
 		},
@@ -1078,7 +1078,7 @@ or network interface. All traffic from the nodes will be routed, instead, throug
 		1,
 		"Number of nodes in your node pool. Note that at least one node is required for a node pool.",
 	)
-	npUpdate.Flags().StringP("tag", "t", "", "The tag the node pool")
+	npUpdate.Flags().StringP("tag", "t", "", "The tag for the node pool")
 	npUpdate.Flags().BoolP("auto-scaler", "", false, "Enable the auto scaler with your cluster")
 	npUpdate.Flags().IntP("min-nodes", "", 1, "Minimum nodes for auto scaler")
 	npUpdate.Flags().IntP("max-nodes", "", 1, "Maximum nodes for auto scaler")
