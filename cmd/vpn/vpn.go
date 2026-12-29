@@ -269,7 +269,7 @@ func NewCmdVPN(base *cli.Base) *cobra.Command { //nolint:gocyclo,funlen
 		Example: updateExample,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) < 1 {
-				return errors.New("please provid a VPN ID")
+				return errors.New("please provide a VPN ID")
 			}
 			return nil
 		},
@@ -351,7 +351,7 @@ func NewCmdVPN(base *cli.Base) *cobra.Command { //nolint:gocyclo,funlen
 		Example: listEndpointsExample,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) < 1 {
-				return errors.New("please provid a VPN ID")
+				return errors.New("please provide a VPN ID")
 			}
 
 			o.Base.Options = utils.GetPaging(cmd)

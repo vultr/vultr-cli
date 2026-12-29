@@ -97,7 +97,7 @@ func NewCmdLoadBalancer(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 
 	cmd := &cobra.Command{
 		Use:     "load-balancer",
-		Short:   "Commands to managed load balancers",
+		Short:   "Commands to manage load balancers",
 		Long:    long,
 		Example: example,
 		PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
@@ -564,7 +564,7 @@ When not provided, load balancer defaults to public network.`,
 		[]string{},
 		`(optional) Deploy the load balancer across multiple regions. One region per
 flag, formatted as a comma-separated string, with the three-letter region ID
-first, follwed by the optional VPC UUID (ie. 'ewr,cb676a46-66fd-4dfb-b839-443f2e6c0b60'). 
+first, followed by the optional VPC UUID (ie. 'ewr,cb676a46-66fd-4dfb-b839-443f2e6c0b60'). 
 If the VPC UUID is not included, the load balancer will default to the public interface.`,
 	)
 
@@ -893,7 +893,7 @@ If the VPC UUID is not included, the load balancer will default to the public in
 		[]string{},
 		`(optional) Deploy the load balancer across multiple regions. One region per
 flag, formatted as a comma-separated string, with the three-letter region ID
-first, follwed by the optional VPC UUID (ie. 'ewr,cb676a46-66fd-4dfb-b839-443f2e6c0b60'). 
+first, followed by the optional VPC UUID (ie. 'ewr,cb676a46-66fd-4dfb-b839-443f2e6c0b60'). 
 If the VPC UUID is not included, the load balancer will default to the public interface.
 Every region needs to be included in the update or previously added regions will be 
 overwritten.`,
@@ -1519,7 +1519,7 @@ func formatForwardingRules(rules []string) ([]govultr.ForwardingRule, error) {
 			case "frontend_port":
 				port, errCon := strconv.Atoi(val)
 				if errCon != nil {
-					return nil, fmt.Errorf("unable to parse fowarding rule frontend port value")
+					return nil, fmt.Errorf("unable to parse forwarding rule frontend port value")
 				}
 				rule.FrontendPort = port
 			case "backend_protocol":
@@ -1527,7 +1527,7 @@ func formatForwardingRules(rules []string) ([]govultr.ForwardingRule, error) {
 			case "backend_port":
 				port, errCon := strconv.Atoi(val)
 				if errCon != nil {
-					return nil, fmt.Errorf("unable to parse fowarding rule backend port value")
+					return nil, fmt.Errorf("unable to parse forwarding rule backend port value")
 				}
 				rule.BackendPort = port
 			}

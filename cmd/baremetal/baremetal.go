@@ -310,7 +310,7 @@ Defaults to 'yes'.`,
 		"",
 		"",
 		`(optional) The raid configuration to use when provisioning this server. 
-Possible values: 'raid1', 'jbod', 'none''. Defaults to 'none'.`,
+Possible values: 'raid1', 'jbod', 'none'. Defaults to 'none'.`,
 	)
 	if err := create.MarkFlagRequired("region"); err != nil {
 		fmt.Printf("error marking bare metal create 'region' flag required: %v", err)
@@ -506,7 +506,7 @@ Possible values: 'raid1', 'jbod', 'none''. Defaults to 'none'.`,
 		Example: applicationListExample,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) < 1 {
-				return errors.New("please provide an bare metal ID")
+				return errors.New("please provide a bare metal ID")
 			}
 			return nil
 		},
@@ -645,7 +645,7 @@ Possible values: 'raid1', 'jbod', 'none''. Defaults to 'none'.`,
 		Example: operatingSystemListExample,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) < 1 {
-				return errors.New("please provide an bare metal ID")
+				return errors.New("please provide a bare metal ID")
 			}
 			return nil
 		},
@@ -680,7 +680,7 @@ Possible values: 'raid1', 'jbod', 'none''. Defaults to 'none'.`,
 		Example: userDataGetExample,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) < 1 {
-				return errors.New("please provide an bare metal ID")
+				return errors.New("please provide a bare metal ID")
 			}
 			return nil
 		},
@@ -705,7 +705,7 @@ Possible values: 'raid1', 'jbod', 'none''. Defaults to 'none'.`,
 		Example: userDataSetExample,
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) < 1 {
-				return errors.New("please provide an bare metal ID")
+				return errors.New("please provide a bare metal ID")
 			}
 			return nil
 		},

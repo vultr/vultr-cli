@@ -366,7 +366,7 @@ func NewCmdInstance(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 			if len(blockDevices) > 0 {
 				bds, errFb := formatBlockDevices(blockDevices)
 				if errFb != nil {
-					return fmt.Errorf("error in block devices formating : %v", errFb)
+					return fmt.Errorf("error in block devices formatting : %v", errFb)
 				}
 
 				o.CreateReq.BlockDevices = bds
@@ -1367,7 +1367,7 @@ func NewCmdInstance(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 				return fmt.Errorf("error setting default reverse dns ipv4 : %v", err)
 			}
 
-			o.Base.Printer.Display(printer.Info("Reverse DNS defaulse IPv4 has been set"), nil)
+			o.Base.Printer.Display(printer.Info("Reverse DNS default IPv4 has been set"), nil)
 
 			return nil
 		},
@@ -1551,7 +1551,7 @@ func NewCmdInstance(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 		Short: "List the attached VPC networks",
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) < 1 {
-				return errors.New("please provide a instance ID")
+				return errors.New("please provide an instance ID")
 			}
 			return nil
 		},

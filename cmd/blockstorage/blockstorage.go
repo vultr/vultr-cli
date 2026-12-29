@@ -15,7 +15,7 @@ import (
 )
 
 var (
-	attachLong    = `Attaches a block storage resource to an specified instance`
+	attachLong    = `Attaches a block storage resource to a specified instance`
 	attachExample = `
 	#Full example
 	vultr-cli block-storage attach 67181686-5455-4ebb-81eb-7299f3506e2c --instance=a7898453-dd9e-4b47-bdab-9dd7a3448f1f
@@ -369,7 +369,7 @@ func NewCmdBlockStorage(base *cli.Base) *cobra.Command { //nolint:gocyclo
 		},
 	}
 
-	detach.Flags().Bool("live", false, "detach block storage without a restarting instance")
+	detach.Flags().Bool("live", false, "detach block storage without restarting the instance")
 
 	// Label
 	label := &cobra.Command{

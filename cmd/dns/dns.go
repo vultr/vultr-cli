@@ -315,7 +315,7 @@ func NewCmdDNS(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 	// Record
 	record := &cobra.Command{
 		Use:   "record",
-		Short: "Commands to mangage DNS records",
+		Short: "Commands to manage DNS records",
 	}
 
 	// Record List
@@ -334,7 +334,7 @@ func NewCmdDNS(base *cli.Base) *cobra.Command { //nolint:funlen,gocyclo
 
 			recs, meta, err := o.recordList()
 			if err != nil {
-				return fmt.Errorf("error retrieiving domain records : %v", err)
+				return fmt.Errorf("error retrieving domain records : %v", err)
 			}
 
 			data := &DNSRecordsPrinter{Records: recs, Meta: meta}
