@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     name: New Issue Notification
     steps:
-      - uses: mattermost/action-mattermost-notify@2.0.0
+      - uses: mattermost/action-mattermost-notify@v2.1.0
         with:
           MATTERMOST_WEBHOOK_URL: ${{ secrets.MATTERMOST_WEBHOOK_URL }}
           MATTERMOST_USERNAME: ${{ secrets.MATTERMOST_USERNAME}}

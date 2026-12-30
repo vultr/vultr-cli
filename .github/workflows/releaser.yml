@@ -28,7 +28,7 @@ jobs:
     outputs:
       new_tag: ${{ steps.tagger.outputs.new_tag }}
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
       with:
         fetch-depth: 0
 
@@ -83,7 +83,7 @@ jobs:
     needs: ["goreleaser", "create-tag"]
     name: Release Notification
     steps:
-      - uses: mattermost/action-mattermost-notify@2.0.0
+      - uses: mattermost/action-mattermost-notify@v2.1.0
         with:
           MATTERMOST_WEBHOOK_URL: ${{ secrets.MATTERMOST_WEBHOOK_URL }}
           MATTERMOST_USERNAME: ${{ secrets.MATTERMOST_USERNAME}}
