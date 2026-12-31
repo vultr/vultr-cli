@@ -185,7 +185,7 @@ func NewCmdScript(base *cli.Base) *cobra.Command { //nolint:gocyclo
 
 			o.ScriptReq = &govultr.StartupScriptReq{
 				Name:   name,
-				Script: script,
+				Script: base64.StdEncoding.EncodeToString([]byte(script)),
 				Type:   sType,
 			}
 
